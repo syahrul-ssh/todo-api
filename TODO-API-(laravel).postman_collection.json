@@ -1,0 +1,194 @@
+{
+  "info": {
+    "_postman_id": "ab2ce679-d843-4479-a9b8-dea1df3e1e52",
+    "name": "TODO API (laravel)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "16238301"
+  },
+  "item": [
+    {
+      "name": "Get All Todo",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{url(laravel)}}/api/todos?title=&assignee&status&priority&start=2026-01-01&end=2026-02-01&min&max",
+          "host": [
+            "{{url(laravel)}}"
+          ],
+          "path": [
+            "api",
+            "todos"
+          ],
+          "query": [
+            {
+              "key": "title",
+              "value": ""
+            },
+            {
+              "key": "assignee",
+              "value": null
+            },
+            {
+              "key": "status",
+              "value": null,
+              "description": "'pending', 'open', 'in_progress', 'completed'"
+            },
+            {
+              "key": "priority",
+              "value": null,
+              "description": "'low', 'medium', 'high'"
+            },
+            {
+              "key": "start",
+              "value": "2026-01-01"
+            },
+            {
+              "key": "end",
+              "value": "2026-02-01"
+            },
+            {
+              "key": "min",
+              "value": null
+            },
+            {
+              "key": "max",
+              "value": null
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Todos export",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{url(laravel)}}/api/todos/export?title=&assignee=&status=&priority=&start=2026-01-01&end=2026-02-28&min=&max=",
+          "host": [
+            "{{url(laravel)}}"
+          ],
+          "path": [
+            "api",
+            "todos",
+            "export"
+          ],
+          "query": [
+            {
+              "key": "title",
+              "value": ""
+            },
+            {
+              "key": "assignee",
+              "value": ""
+            },
+            {
+              "key": "status",
+              "value": "",
+              "description": "'pending', 'open', 'in_progress', 'completed'"
+            },
+            {
+              "key": "priority",
+              "value": "",
+              "description": "'low', 'medium', 'high'"
+            },
+            {
+              "key": "start",
+              "value": "2026-01-01"
+            },
+            {
+              "key": "end",
+              "value": "2026-02-28"
+            },
+            {
+              "key": "min",
+              "value": ""
+            },
+            {
+              "key": "max",
+              "value": ""
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Todos chart",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{url(laravel)}}/api/todos/chart?type=assignee",
+          "host": [
+            "{{url(laravel)}}"
+          ],
+          "path": [
+            "api",
+            "todos",
+            "chart"
+          ],
+          "query": [
+            {
+              "key": "type",
+              "value": "assignee",
+              "type": "text"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create Todo",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Olahraga sore di gym\",\n  \"assignee\": \"Budi\",\n  \"due_date\": \"2026-02-14\",\n  \"time_tracked\": 60,\n  \"status\": \"completed\",\n  \"priority\": \"medium\"\n}\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{url(laravel)}}/api/todos",
+          "host": [
+            "{{url(laravel)}}"
+          ],
+          "path": [
+            "api",
+            "todos"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
